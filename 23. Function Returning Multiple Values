@@ -1,0 +1,30 @@
+// Write a function that takes two integers and returns both the quotient and remainder of their division, using whatever mechanism your language supports (tuple, pair, struct, or output parameters).
+
+#include <iostream>
+#include <utility>   // Required for std::pair
+#include <stdexcept> // Required for std::invalid_argument
+
+// Function returning a pair: {quotient, remainder}
+std::pair<int, int> divide(int dividend, int divisor) {
+    if (divisor == 0) {
+        throw std::invalid_argument("Division by zero is not allowed.");
+    }
+    
+    int quotient = dividend / divisor;
+    int remainder = dividend % divisor;
+    
+    return {quotient, remainder}; 
+}
+
+int main() {
+    int a = 17;
+    int b = 5;
+
+    // Unpack the pair directly into two variables (C++17 and later)
+    auto [quotient, remainder] = divide(a, b);
+
+    std::cout << a << " / " << b << " = " << quotient 
+              << " with a remainder of " << remainder << "\n";
+
+    return 0;
+}
