@@ -1,0 +1,39 @@
+// Define a custom type called Node with a value field and a field that can point/refer to another Node of the same type. Create two Node instances, manually link the first node's reference to the second, then print both values by starting at the first node and following the link. This is the exact building block a linked list is made of -- it directly sets up the Linked List section that follows.
+
+
+#include <iostream>
+using namespace std;
+
+// Creating Node structure
+struct Node
+{
+    int value;
+    Node* next;
+};
+
+int main()
+{
+    // Creating two Node instances
+    Node n1, n2;
+
+    // Assigning values
+    n1.value = 10;
+    n2.value = 20;
+
+    // Linking first node to second node
+    n1.next = &n2;
+
+    // Last node points to NULL
+    n2.next = NULL;
+
+    // Printing values by following the link
+    Node* temp = &n1;
+
+    cout << temp->value << " ";
+
+    temp = temp->next;
+
+    cout << temp->value << endl;
+
+    return 0;
+}
