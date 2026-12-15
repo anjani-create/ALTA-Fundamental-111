@@ -1,0 +1,31 @@
+//Define a custom compound type (a struct in C, a class in Java/C++/JS) called Student with fields for name, age, and marks. Create one Student, set its fields, and print them. Input: name=Rahul, age=19, marks=88  Output: Rahul, 19, 88
+
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+struct Student
+{
+    string name;
+    int age;
+    int marks;
+};
+
+int main()
+{
+    // Creating a Student
+    Student s1;
+
+    // Setting student details
+    s1.name = "Rahul";
+    s1.age = 19;
+    s1.marks = 88;
+
+    // Printing student details
+    cout << s1.name << ", ";
+    cout << s1.age << ", ";
+    cout << s1.marks << endl;
+
+    return 0;
+}
