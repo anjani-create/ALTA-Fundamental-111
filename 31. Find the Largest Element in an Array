@@ -1,0 +1,25 @@
+// Given an array of integers, find and return the largest element. Input: [10, 20, 4]  Output: 20
+
+
+
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int arr[3] = {10, 20, 4};
+
+    int largest = arr[0];
+
+    for (int i = 1; i < 3; i++)
+    {
+        if (arr[i] > largest)
+        {
+            largest = arr[i];
+        }
+    }
+
+    cout << "Largest element = " << largest;
+
+    return 0;
+}
