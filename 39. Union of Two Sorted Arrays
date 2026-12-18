@@ -1,0 +1,43 @@
+// Given two sorted arrays, print their union: all distinct elements from both, in sorted order. Input: [1,2,3],[2,3,4]  Output: [1,2,3,4]
+
+
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int arr1[3] = {1, 2, 3};
+    int arr2[3] = {2, 3, 4};
+
+    cout << "Union: ";
+
+    // Print elements of first array
+    for (int i = 0; i < 3; i++)
+    {
+        cout << arr1[i] << " ";
+    }
+
+    // Check elements of second array
+    for (int i = 0; i < 3; i++)
+    {
+        bool found = false;
+
+        // Check if element already exists in first array
+        for (int j = 0; j < 3; j++)
+        {
+            if (arr2[i] == arr1[j])
+            {
+                found = true;
+                break;
+            }
+        }
+
+        // Print only if not already present
+        if (!found)
+        {
+            cout << arr2[i] << " ";
+        }
+    }
+
+    return 0;
+}
