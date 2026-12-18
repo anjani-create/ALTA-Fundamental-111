@@ -1,0 +1,23 @@
+// Given two equal-length strings, check whether the second is a rotation of the first. Input: s1='ABCD', s2='CDAB'  Output: true
+
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main()
+{
+    string s1 = "ABCD";
+    string s2 = "CDAB";
+
+    if (s1.length() == s2.length() && (s1 + s1).find(s2) != string::npos)
+    {
+        cout << "true";
+    }
+    else
+    {
+        cout << "false";
+    }
+
+    return 0;
+}
