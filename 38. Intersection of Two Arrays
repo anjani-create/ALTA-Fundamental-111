@@ -1,0 +1,48 @@
+// Given two arrays, return their intersection (each element appears once). Input: [1,2,2,1],[2,2]  Output: [2]
+
+
+
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int arr1[4] = {1, 2, 2, 1};
+    int arr2[2] = {2, 2};
+
+    cout << "Intersection: ";
+
+    for (int i = 0; i < 2; i++)
+    {
+        bool found = false;
+
+        // Check if element exists in first array
+        for (int j = 0; j < 4; j++)
+        {
+            if (arr2[i] == arr1[j])
+            {
+                found = true;
+                break;
+            }
+        }
+
+        // Check whether already printed
+        bool alreadyPrinted = false;
+
+        for (int k = 0; k < i; k++)
+        {
+            if (arr2[i] == arr2[k])
+            {
+                alreadyPrinted = true;
+                break;
+            }
+        }
+
+        if (found && !alreadyPrinted)
+        {
+            cout << arr2[i] << " ";
+        }
+    }
+
+    return 0;
+}
