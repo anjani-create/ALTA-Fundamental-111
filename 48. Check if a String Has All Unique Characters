@@ -1,0 +1,31 @@
+// Given a string, determine whether all of its characters are distinct (no repeats). Input: 'abcdef'  Output: true
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main()
+{
+    string str = "abcdef";
+    int freq[256] = {0};
+
+    bool distinct = true;
+
+    for (int i = 0; i < str.length(); i++)
+    {
+        if (freq[str[i]] > 0)
+        {
+            distinct = false;
+            break;
+        }
+
+        freq[str[i]]++;
+    }
+
+    if (distinct)
+        cout << "true";
+    else
+        cout << "false";
+
+    return 0;
+}
